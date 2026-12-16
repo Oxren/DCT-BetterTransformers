@@ -182,7 +182,22 @@ function M.start(api)
         if valid(component) then
           local full = component:GetFullName()
           write("COMPONENT " .. full)
-          report_values(component, "component:" .. component:GetFName():ToString())
+          local component_name = component:GetFName():ToString()
+          if component_name == "Screen" or component_name == "StatusText" or component_name == "StatusLed" then
+            local loc_ok, loc = pcall(function() return component:GetRelativeLocation() end)
+            if loc_ok and loc then write(string.format("  RELATIVE_LOCATION %s X=%.3f Y=%.3f Z=%.3f", component_name, loc.X, loc.Y, loc.Z)) end
+            local rot_ok, rot = pcall(function() return component:GetRelativeRotation() end)
+            if rot_ok and rot then write(string.format("  RELATIVE_ROTATION %s Pitch=%.3f Yaw=%.3f Roll=%.3f", component_name, rot.Pitch, rot.Yaw, rot.Roll)) end
+            local scale_ok, scale = pcall(function() return component:GetRelativeScale3D() end)
+            if scale_ok and scale then write(string.format("  RELATIVE_SCALE %s X=%.3f Y=%.3f Z=%.3f", component_name, scale.X, scale.Y, scale.Z)) end
+            local visible_ok, visible = pcall(function() return component:IsVisible() end)
+            if visible_ok then write("  VISIBLE " .. component_name .. " = " .. tostring(visible)) end
+            if component_name == "Screen" then
+              local widget_ok, widget = pcall(function() return component:GetWidget() end)
+              if widget_ok and valid(widget) then write("  SCREEN_WIDGET " .. widget:GetClass():GetFullName()) end
+            end
+          end
+          report_values(component, "component:" .. component_name)
         end
       end
     end
