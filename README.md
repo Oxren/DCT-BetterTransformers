@@ -2,7 +2,7 @@
 
 Add a separate **400 kW** transformer to **DataCenter Tycoon**, based on the vanilla 160 kW Transformer Large. The 800 kW tier and **U**-key upgrade path remain future work.
 
-> **Development status: 400 kW in-game test build.** The custom buildable uses the verified `TransformerLarge` base, the aligned NOX model, and a Lua runtime setter that sets `CapacityKW` to `400` only on objects registered as `NOX400_AlignmentTest`. It does not change vanilla transformers. The native `Screen`, `StatusText`, and `StatusLed` components are kept; the runtime script rotates and moves the native monitor widget to the NOX model's front panel. Recessed backing plates close the sightline through the cable-port clearance windows while leaving the ports exposed. These changes are test-only until monitor placement and socket clearance are verified in-game; back up saves and test carefully.
+> **Development status: in-game test build.** This version uses ModKit 0.8.1's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout, capacity behavior, and socket clearance are still unverified with this version; back up saves and test carefully.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -16,7 +16,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 ## Requirements
 
 - DataCenter Tycoon.
-- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) **0.6.0 or newer** for custom buildables; use a newer compatible release when available.
+- [DCT ModKit](https://github.com/ModworksDCT/DCTModKit) **0.8.1 or newer** (required for buildable `set` and `model.move`).
 - UE4SS **4.0.0 or newer**, installed as required by the ModKit.
 
 ## Install (when a release is available)
@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The next monitor/sightline test package is `BetterTransformers-v0.1.11`, with the 400 kW runtime setter, a relocated native monitor widget, and recessed backers behind the cable-port windows. The recorder never sells items by itself.
+The next ModKit 0.8.1 test package is `BetterTransformers-v0.1.12`, using buildable `set` for 400 kW, native `model.move` for the monitor, and inset dark-grey backers behind the cable-port windows. The recorder never sells items by itself.
 
 ## Controls (planned)
 
@@ -67,9 +67,9 @@ The report is capped at 700 lines and records relevant power/load/capacity/outpu
 
 ## Finding the correct transformer data
 
-The diagnostic recorder identified the runtime property `CapacityKW` on the `TransformerLarge` actor (160.0 on vanilla). `main.lua` applies 400.0 only to objects returned by `DCT.placed("NOX400_AlignmentTest")`. This avoids modifying vanilla transformers. The setter and in-game power calculation still need player testing.
+The diagnostic recorder identified `CapacityKW` on the `TransformerLarge` actor (160.0 on vanilla). The custom buildable now uses ModKit 0.8.1's `set: { "CapacityKW": 400 }`, limited to `NOX400_AlignmentTest`, so vanilla transformers remain unchanged. Verify saved values and power calculation in-game.
 
-ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. This repository defines `NOX400_AlignmentTest` based on `TransformerLarge`. Because a copy normally has the same 160 kW actor, `main.lua` applies the confirmed `CapacityKW` field to 400 only for this custom ID.
+ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. This repository defines `NOX400_AlignmentTest` based on `TransformerLarge`; the buildable's ModKit `set` field applies 400 kW only to this custom ID.
 
 ### Try the visual alignment test
 
@@ -77,7 +77,7 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 2. Restart the game, then find **NOX 400 kW Transformer** in the Power build menu and place it in a disposable test save.
 3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees, opens two 14.6 × 16.4 cm clearance windows, and adds recessed shell-colored backers to block the through-view behind the cable ports. The original `NOX400.obj` stays unchanged. The static model screen is omitted; `model.keep: ["Screen", "StatusText", "StatusLed"]` preserves the native monitor elements, while `main.lua` rotates/translates the Screen widget with the replacement model. Verify monitor placement, live readout, and socket clearance in-game. The vanilla actor and footprint remain unchanged.
+The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees, opens two 14.6 × 16.4 cm clearance windows, and adds inset SocketBacking panels at the ports. The original `NOX400.obj` stays unchanged. The static model screen is omitted; `model.move: { "Screen": { "by": [18, 0, 0] } }` positions the native widget on the front, while `keep` preserves `StatusText` and `StatusLed`. Verify monitor placement/live readout and socket clearance in-game. The vanilla actor and footprint remain unchanged.
 
 ## Custom transformer models
 
