@@ -40,27 +40,37 @@ def rotate_y_plus_90(line: str) -> str:
 
 
 def remove_replaced_geometry(lines: list[str]) -> list[str]:
-    """Remove the static screen and modeled service internals, retaining vertex indices."""
-    replaced = {
-        "screen",
-        "service_frame",
-        "main_breaker",
-        "fuse_1",
-        "fuse_2",
-        "fuse_3",
-        "service_buttons",
-        "service_placard",
-    }
+    """Keep only service surrounds and the moving door; retain vertex indices."""
+    replaced = {"screen", "main_breaker", "fuse_1", "fuse_2", "fuse_3", "service_placard"}
     out: list[str] = []
     current_obj: str | None = None
+    current_material: str | None = None
     for line in lines:
         parts = line.split()
         if parts and parts[0] in {"o", "g"}:
             current_obj = " ".join(parts[1:])
+            current_material = None
             if current_obj in replaced:
                 continue
         if current_obj in replaced:
             if parts and parts[0] == "v":
+                out.append(line)
+            continue
+
+        if parts and parts[0] == "usemtl":
+            current_material = parts[1] if len(parts) > 1 else None
+            if current_obj == "service_buttons" and current_material != "Edge":
+                continue
+            if current_obj == "service_frame" and current_material in {"Gold", "Red"}:
+                continue
+            if current_obj == "service_frame" and current_material == "Black":
+                line = "usemtl SocketBacking\n"
+        if current_obj == "service_buttons" and current_material != "Edge" and parts and parts[0] not in {"o", "g"}:
+            if parts[0] == "v":
+                out.append(line)
+            continue
+        if current_obj == "service_frame" and current_material in {"Gold", "Red"} and parts and parts[0] not in {"o", "g"}:
+            if parts[0] == "v":
                 out.append(line)
             continue
         out.append(line)
