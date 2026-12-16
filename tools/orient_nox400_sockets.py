@@ -226,17 +226,19 @@ def orient_obj(source: Path, destination: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    project_root = Path(__file__).resolve().parents[1] / "TransformersPlus"
-    parser.add_argument("source", nargs="?", type=Path, default=project_root / "models/NOX400.obj")
+    project_root = Path(__file__).resolve().parents[1]
+    parser.add_argument(
+        "source", nargs="?", type=Path, default=project_root / "tools/assets/NOX400_Source.obj"
+    )
     parser.add_argument(
         "destination",
         nargs="?",
         type=Path,
-        default=project_root / "models/NOX400_SocketMapTest.obj",
+        default=project_root / "BetterTransformers/models/NOX400.obj",
     )
     args = parser.parse_args()
     orient_obj(args.source, args.destination)
-    print(f"Wrote LV-front/MV-cooling test model: {args.destination}")
+    print(f"Wrote production transformer model: {args.destination}")
 
 
 if __name__ == "__main__":
