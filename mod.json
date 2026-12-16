@@ -1,7 +1,7 @@
 {
   "id": "BetterTransformers",
   "name": "Better Transformers",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "author": "Oxren",
   "description": "Visual alignment test buildable for the NOX transformer model; capacity upgrades are not yet implemented.",
   "min_modkit": "0.6.0",

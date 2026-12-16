@@ -9,7 +9,8 @@
       "model": {
         "file": "models/NOX400_SocketMapTest.obj",
         "up": "y",
-        "scale": 100
+        "scale": 100,
+        "keep": ["Screen"]
       }
     }
   ]
