@@ -2,7 +2,7 @@
 
 Increase the power capacity of transformers in **DataCenter Tycoon**. The planned upgrade path is **160 kW → 400 kW → 800 kW**, using the game's existing transformer as the starting point and the **U** key for upgrading.
 
-> **Development status: prototype/scaffold.** This repository currently contains the mod manifest and implementation notes; it does not yet ship working transformer upgrades. The exact transformer buildable ID, power properties, and upgrade interaction need to be verified against the current game/ModKit dump before a release can safely modify saves.
+> **Development status: visual alignment test only.** A separate custom buildable now copies the verified `TransformerLarge` buildable and references the supplied `models/NOX400.obj` model at the ModKit's metre-based scale (`100`). The custom buildable still uses the vanilla 160 kW behavior: the 400 kW capacity and U-key upgrade are not implemented. Do not treat this as a functional 400 kW transformer or use it in important saves.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -44,9 +44,10 @@ The source is the contents of this repository. A distributable ZIP should contai
 DCTMods/
 └── BetterTransformers/
     ├── mod.json
-    ├── main.lua             # runtime upgrade interaction (to be implemented)
-    ├── buildables/          # shop entries, once the base ID is verified
-    └── models/              # optional .obj model assets
+    ├── main.lua
+    ├── buildables/
+    │   └── transformers.json # NOX 400 visual alignment test buildable
+    └── models/              # manually add NOX400.obj and NOX400.mtl
 ```
 
 During development, copy this repository's mod files into `DCTMods\BetterTransformers\`. Restart the game after changing `mod.json` or `buildables/*.json`; the ModKit creates buildables at game start. Runtime Lua changes may be reloadable with the ModKit's reload command, depending on what is changed.
@@ -55,7 +56,16 @@ During development, copy this repository's mod files into `DCTMods\BetterTransfo
 
 Do not guess the buildable ID or power-property name. With ModKit installed, use **Ctrl+F8** in-game to write the data dump under `DCTMods\_dump\`, then inspect `assets.json` and the settings dump for the existing 160 kW transformer. **Ctrl+F6** can search tweakable values. Record the exact buildable base and the relevant capacity/throughput property before implementing the tiers.
 
-ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. A copied buildable places the same underlying object, however; creating a shop entry alone does **not** change transformer capacity. The capacity property or runtime upgrade mechanism must also be implemented and tested.
+ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. This repository now defines `NOX400_AlignmentTest`, based on the verified `TransformerLarge` ID. It is deliberately labeled as a visual test: a copied buildable places the same underlying 160 kW object, so this entry does **not** increase transformer capacity. The capacity property or runtime upgrade mechanism must still be implemented and tested.
+
+### Try the visual alignment test
+
+1. Copy `NOX400.obj` and `NOX400.mtl` into `DCTMods\BetterTransformers\models\` (the model files are intentionally not bundled here; the author supplies them separately).
+2. Copy this mod folder into `DCTMods\BetterTransformers\` and restart the game.
+3. Find **NOX 400 kW Transformer (visual test)** in the Power build menu and place it in a disposable test save.
+4. Take screenshots from the front and rear showing the model and vanilla cable sockets. Send those screenshots so the model scale/placement can be adjusted.
+
+The initial model config uses the author-specified `up: "y"` and `scale: 100`. The original transformer footprint and cable sockets remain vanilla, as required by ModKit. The current asset dump has footprint metadata but not the model bounds or socket positions, so this is a visual test value—not a verified final fit. Do not change the underlying vanilla `TransformerLarge` buildable.
 
 ## Custom transformer models
 
