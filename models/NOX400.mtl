@@ -10,6 +10,9 @@ Kd 0.27451 0.33333 0.41176
 newmtl Black
 Kd 0.03529 0.05490 0.08627
 
+newmtl SocketBacking
+Kd 0.12000 0.14000 0.17000
+
 newmtl Steel
 Kd 0.51765 0.58824 0.65882
 

@@ -6,11 +6,13 @@
       "name": "NOX 400 kW Transformer",
       "description": "Medium voltage in, 400 V out for racks. Up to 400 kW, 2% loss. Overload trips it.",
       "category": "Power",
+      "set": { "CapacityKW": 400 },
       "model": {
         "file": "models/NOX400_SocketMapTest.obj",
         "up": "y",
         "scale": 100,
-        "keep": ["Screen", "StatusText", "StatusLed"]
+        "keep": ["StatusText", "StatusLed"],
+        "move": { "Screen": { "by": [18, 0, 0] } }
       }
     }
   ]

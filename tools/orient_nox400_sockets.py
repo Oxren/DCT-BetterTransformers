@@ -22,7 +22,7 @@ PANEL_Y = (0.071, 1.881)
 PANEL_Z = (-0.476, 0.476)
 SOCKET_Y = (0.162, 0.308)  # center 0.235, clear opening ~14.6 cm high
 SOCKET_Z = (-0.082, 0.082)  # clear opening ~16.4 cm wide
-SOCKET_BACKER_X = 0.300  # set back from the tank skin to block the through-view behind the port
+SOCKET_BACKER_INSET = 0.010  # back panel sits just inside the tank skin
 
 
 def rotate_y_plus_90(line: str) -> str:
@@ -149,11 +149,11 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
     for _, patch_faces in pending:
         patches.extend(patch_faces)
 
-    # Close the sightline through each port window with a recessed shell-colored
-    # backer. It sits inside the tank so the external cable-port hardware remains
-    # visible in front of it.
+    # Close the sightline through each port window with a dark-grey back panel
+    # just inside the tank skin. Keep it behind the external cable-port hardware.
+    patches.append("usemtl SocketBacking\n")
     for side in TANK_X:
-        backer_x = (1 if side > 0 else -1) * SOCKET_BACKER_X
+        backer_x = side - (SOCKET_BACKER_INSET if side > 0 else -SOCKET_BACKER_INSET)
         backer_vertices, backer_faces = _socket_backer(backer_x, next_index)
         patches.extend(backer_vertices)
         patches.extend(backer_faces)
