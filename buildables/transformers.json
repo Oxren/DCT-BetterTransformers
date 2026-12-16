@@ -14,7 +14,7 @@
         "keep": ["StatusText", "StatusLed"],
         "move": {
           "Screen": { "by": [8, 0, 0] },
-          "ServiceKit": { "at": [63, -10.5, 40], "rot": [0, -90, 0] }
+          "ServiceKit": { "at": [10.5, 63, 40] }
         },
         "follow": { "service_door": "SvcHatch" }
       }
