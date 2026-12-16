@@ -16,8 +16,7 @@
           "Screen": { "by": [8, 0, 0] },
           "ServiceKit": { "at": [63, -10.5, 40], "rot": [0, -90, 0] }
         },
-        "follow": { "service_door": "SvcHatch" },
-        "invisible": ["SvcBay"]
+        "follow": { "service_door": "SvcHatch" }
       }
     }
   ]
