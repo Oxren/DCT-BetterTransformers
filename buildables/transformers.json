@@ -10,7 +10,7 @@
         "file": "models/NOX400_SocketMapTest.obj",
         "up": "y",
         "scale": 100,
-        "keep": ["Screen"]
+        "keep": ["Screen", "StatusText", "StatusLed"]
       }
     }
   ]
