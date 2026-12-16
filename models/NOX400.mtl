@@ -1,0 +1,51 @@
+newmtl Carbon
+Kd 0.08627 0.11373 0.15686
+
+newmtl Shell
+Kd 0.18824 0.23529 0.30196
+
+newmtl Edge
+Kd 0.27451 0.33333 0.41176
+
+newmtl Black
+Kd 0.03529 0.05490 0.08627
+
+newmtl Steel
+Kd 0.51765 0.58824 0.65882
+
+newmtl Chrome
+Kd 0.76471 0.81569 0.84314
+
+newmtl Copper
+Kd 0.71373 0.34902 0.18039
+
+newmtl Clay
+Kd 0.44706 0.20000 0.13333
+
+newmtl Gold
+Kd 1.00000 0.67843 0.08627
+
+newmtl Orange
+Kd 0.99216 0.34902 0.10980
+
+newmtl Ivory
+Kd 0.91373 0.93333 0.94510
+
+newmtl Red
+Kd 0.83922 0.18824 0.15686
+
+newmtl Blue
+Kd 0.07843 0.40392 0.54902
+
+newmtl glow_Ice
+Kd 0.38039 0.91373 1.00000
+
+newmtl glow_Gold
+Kd 1.00000 0.77255 0.20000
+
+newmtl glow_Live
+Kd 0.27059 1.00000 0.77255
+
+newmtl glow_Alarm
+Kd 1.00000 0.29412 0.15686
+
