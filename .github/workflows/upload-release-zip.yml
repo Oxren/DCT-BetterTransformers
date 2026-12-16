@@ -41,7 +41,7 @@ jobs:
           mkdir -p "$stage/buildables" "$stage/models"
           cp mod.json main.lua README.md "$stage/"
           cp buildables/transformers.json "$stage/buildables/"
-          cp models/NOX400.obj models/NOX400_LV-left_MV-right.obj models/NOX400.mtl "$stage/models/"
+          cp models/NOX400.obj models/NOX400_SocketMapTest.obj models/NOX400.mtl "$stage/models/"
           cd "$RUNNER_TEMP"
           zip -r -9 "$archive" BetterTransformers
           unzip -l "$archive"

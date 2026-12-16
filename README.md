@@ -2,7 +2,7 @@
 
 Increase the power capacity of transformers in **DataCenter Tycoon**. The planned upgrade path is **160 kW → 400 kW → 800 kW**, using the game's existing transformer as the starting point and the **U** key for upgrading.
 
-> **Development status: visual alignment test only.** A separate custom buildable now copies the verified `TransformerLarge` buildable and references the screenshot-oriented `models/NOX400_LV-left_MV-right.obj` model at the ModKit's metre-based scale (`100`). The custom buildable still uses the vanilla 160 kW behavior: the 400 kW capacity and U-key upgrade are not implemented. Do not treat this as a functional 400 kW transformer or use it in important saves.
+> **Development status: visual alignment test only.** A separate custom buildable now copies the verified `TransformerLarge` buildable and references the screenshot-oriented `models/NOX400_SocketMapTest.obj` model at the ModKit's metre-based scale (`100`). The custom buildable still uses the vanilla 160 kW behavior: the 400 kW capacity and U-key upgrade are not implemented. Do not treat this as a functional 400 kW transformer or use it in important saves.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -49,7 +49,7 @@ DCTMods/
     │   └── transformers.json # NOX 400 visual alignment test buildable
     └── models/
         ├── NOX400.obj                       # supplied source model
-        ├── NOX400_LV-left_MV-right.obj      # rotated visual-test model
+        ├── NOX400_SocketMapTest.obj      # rotated visual-test model
         └── NOX400.mtl
 ```
 
@@ -65,9 +65,9 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 
 1. Install the versioned ZIP into `DataCenter Tycoon\DCTMods\` (or copy this repository's mod files into `DCTMods\BetterTransformers\`).
 2. Restart the game, then find **NOX 400 kW Transformer (visual test)** in the Power build menu and place it in a disposable test save.
-3. Verify that the MV connection is on the right and LV on the left when viewed from the front, and send front/rear screenshots if either socket surround is still offset.
+3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The screenshot showed the game's MV socket on the right and LV on the left, while the source OBJ puts MV and LV at the rear/front ends. `tools/orient_nox400_sockets.py` creates `models/NOX400_LV-left_MV-right.obj` by rotating the source geometry -90 degrees around its Y-up axis. It preserves groups, materials, faces, indices, and floor-centered origin; the source `NOX400.obj` stays unchanged. The buildable uses the rotated OBJ at the requested `up: "y"`, `scale: 100`. This is an orientation adjustment only—not a verified final size/socket offset. The vanilla footprint, collision, and socket transforms remain unchanged; do not alter the vanilla `TransformerLarge` buildable.
+The first test showed the LV and MV labels landing on the opposite game ports. `tools/orient_nox400_sockets.py` now rotates the model and reflects only the labeled LV/MV surround and bushing groups to swap their sides, leaving the cabinet/service-panel orientation unchanged. It preserves other geometry, groups, materials, faces, indices, and the floor-centered origin; the source `NOX400.obj` stays unchanged. The buildable uses `models/NOX400_SocketMapTest.obj` at `up: "y"`, `scale: 100`. This is an alignment correction to test—not a verified final size/socket offset. The vanilla footprint, collision, and socket transforms remain unchanged; do not alter the vanilla `TransformerLarge` buildable.
 
 ## Custom transformer models
 
