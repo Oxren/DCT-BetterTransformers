@@ -2,7 +2,7 @@
 
 Increase the power capacity of transformers in **DataCenter Tycoon**. The planned upgrade path is **160 kW → 400 kW → 800 kW**, using the game's existing transformer as the starting point and the **U** key for upgrading.
 
-> **Development status: visual alignment test only.** A separate custom buildable now copies the verified `TransformerLarge` buildable and references the supplied `models/NOX400.obj` model at the ModKit's metre-based scale (`100`). The custom buildable still uses the vanilla 160 kW behavior: the 400 kW capacity and U-key upgrade are not implemented. Do not treat this as a functional 400 kW transformer or use it in important saves.
+> **Development status: visual alignment test only.** A separate custom buildable now copies the verified `TransformerLarge` buildable and references the screenshot-oriented `models/NOX400_LV-left_MV-right.obj` model at the ModKit's metre-based scale (`100`). The custom buildable still uses the vanilla 160 kW behavior: the 400 kW capacity and U-key upgrade are not implemented. Do not treat this as a functional 400 kW transformer or use it in important saves.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -47,7 +47,10 @@ DCTMods/
     ├── main.lua
     ├── buildables/
     │   └── transformers.json # NOX 400 visual alignment test buildable
-    └── models/              # manually add NOX400.obj and NOX400.mtl
+    └── models/
+        ├── NOX400.obj                       # supplied source model
+        ├── NOX400_LV-left_MV-right.obj      # rotated visual-test model
+        └── NOX400.mtl
 ```
 
 During development, copy this repository's mod files into `DCTMods\BetterTransformers\`. Restart the game after changing `mod.json` or `buildables/*.json`; the ModKit creates buildables at game start. Runtime Lua changes may be reloadable with the ModKit's reload command, depending on what is changed.
@@ -60,12 +63,11 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 
 ### Try the visual alignment test
 
-1. Copy `NOX400.obj` and `NOX400.mtl` into `DCTMods\BetterTransformers\models\` (the model files are intentionally not bundled here; the author supplies them separately).
-2. Copy this mod folder into `DCTMods\BetterTransformers\` and restart the game.
-3. Find **NOX 400 kW Transformer (visual test)** in the Power build menu and place it in a disposable test save.
-4. Take screenshots from the front and rear showing the model and vanilla cable sockets. Send those screenshots so the model scale/placement can be adjusted.
+1. Install the versioned ZIP into `DataCenter Tycoon\DCTMods\` (or copy this repository's mod files into `DCTMods\BetterTransformers\`).
+2. Restart the game, then find **NOX 400 kW Transformer (visual test)** in the Power build menu and place it in a disposable test save.
+3. Verify that the MV connection is on the right and LV on the left when viewed from the front, and send front/rear screenshots if either socket surround is still offset.
 
-The initial model config uses the author-specified `up: "y"` and `scale: 100`. The original transformer footprint and cable sockets remain vanilla, as required by ModKit. The current asset dump has footprint metadata but not the model bounds or socket positions, so this is a visual test value—not a verified final fit. Do not change the underlying vanilla `TransformerLarge` buildable.
+The screenshot showed the game's MV socket on the right and LV on the left, while the source OBJ puts MV and LV at the rear/front ends. `tools/orient_nox400_sockets.py` creates `models/NOX400_LV-left_MV-right.obj` by rotating the source geometry -90 degrees around its Y-up axis. It preserves groups, materials, faces, indices, and floor-centered origin; the source `NOX400.obj` stays unchanged. The buildable uses the rotated OBJ at the requested `up: "y"`, `scale: 100`. This is an orientation adjustment only—not a verified final size/socket offset. The vanilla footprint, collision, and socket transforms remain unchanged; do not alter the vanilla `TransformerLarge` buildable.
 
 ## Custom transformer models
 
