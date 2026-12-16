@@ -43,8 +43,11 @@ jobs:
             echo "Tag version $version does not match mod.json version $actual_version" >&2
             exit 1
           fi
-          mkdir -p "$package"
-          cp -a TransformersPlus "$package/"
+          stage="$package/TransformersPlus"
+          mkdir -p "$stage/buildables" "$stage/models"
+          cp TransformersPlus/README.md TransformersPlus/mod.json TransformersPlus/main.lua TransformersPlus/recorder.lua "$stage/"
+          cp TransformersPlus/buildables/transformers.json "$stage/buildables/"
+          cp TransformersPlus/models/NOX400.mtl TransformersPlus/models/NOX400.obj TransformersPlus/models/NOX400_SocketMapTest.obj "$stage/models/"
           cd "$package"
           zip -r -9 "$archive" TransformersPlus
           unzip -l "$archive"
