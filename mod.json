@@ -1,0 +1,9 @@
+{
+  "id": "BetterTransformers",
+  "name": "Better Transformers",
+  "version": "0.1.0",
+  "author": "Oxren",
+  "description": "Development scaffold for higher-capacity transformer upgrades in DataCenter Tycoon.",
+  "min_modkit": "0.6.0",
+  "multiplayer": "host_only"
+}

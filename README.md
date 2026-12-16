@@ -1,2 +1,85 @@
-# DCT-BetterTransformers
-Transformers Up to 400KW And 800KW
+# Better Transformers
+
+Increase the power capacity of transformers in **DataCenter Tycoon**. The planned upgrade path is **160 kW → 400 kW → 800 kW**, using the game's existing transformer as the starting point and the **U** key for upgrading.
+
+> **Development status: prototype/scaffold.** This repository currently contains the mod manifest and implementation notes; it does not yet ship working transformer upgrades. The exact transformer buildable ID, power properties, and upgrade interaction need to be verified against the current game/ModKit dump before a release can safely modify saves.
+
+Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
+
+## Planned features
+
+- Upgrade an existing 160 kW transformer to 400 kW, then 800 kW.
+- Use **U** as the upgrade key (subject to key-binding support and conflict testing).
+- Keep upgrades integrated with the game's build/shop experience where the available ModKit APIs allow it.
+- Optionally provide distinct transformer models/icons for the higher tiers.
+
+## Requirements
+
+- DataCenter Tycoon.
+- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) **0.6.0 or newer** for custom buildables; use a newer compatible release when available.
+- UE4SS **4.0.0 or newer**, installed as required by the ModKit.
+
+## Install (when a release is available)
+
+1. Install DCT ModKit using its [installation guide](https://github.com/MajinBarx/DCTModKit#installation).
+2. Download the versioned `BetterTransformers-vX.Y.Z.zip` from this repository's **Releases** page.
+3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
+4. Start the game and check the UE4SS/ModKit log for the mod status.
+
+There is no installable release yet. For now, this repository is the source checkout and development scaffold.
+
+## Controls (planned)
+
+| Key | Action |
+| --- | --- |
+| **U** | Upgrade a targeted 160 kW transformer to 400 kW, or a 400 kW transformer to 800 kW |
+
+The exact interaction (whether U acts on a looked-at transformer, opens a confirmation, or is configurable) will be finalized after in-game testing. Key conflicts with the base game and other mods must be checked before release.
+
+## Build from source
+
+The source is the contents of this repository. A distributable ZIP should contain the `BetterTransformers/` mod folder, not the Git repository metadata:
+
+```text
+DCTMods/
+└── BetterTransformers/
+    ├── mod.json
+    ├── main.lua             # runtime upgrade interaction (to be implemented)
+    ├── buildables/          # shop entries, once the base ID is verified
+    └── models/              # optional .obj model assets
+```
+
+During development, copy this repository's mod files into `DCTMods\BetterTransformers\`. Restart the game after changing `mod.json` or `buildables/*.json`; the ModKit creates buildables at game start. Runtime Lua changes may be reloadable with the ModKit's reload command, depending on what is changed.
+
+## Finding the correct transformer data
+
+Do not guess the buildable ID or power-property name. With ModKit installed, use **Ctrl+F8** in-game to write the data dump under `DCTMods\_dump\`, then inspect `assets.json` and the settings dump for the existing 160 kW transformer. **Ctrl+F6** can search tweakable values. Record the exact buildable base and the relevant capacity/throughput property before implementing the tiers.
+
+ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. A copied buildable places the same underlying object, however; creating a shop entry alone does **not** change transformer capacity. The capacity property or runtime upgrade mechanism must also be implemented and tested.
+
+## Custom transformer models
+
+Yes—ModKit supports an optional `.obj` model on a custom buildable. Models can be added later under the mod folder and referenced by the buildable definition. See the ModKit's [own 3D models guide](https://github.com/ModworksDCT/DCTModKit/blob/main/docs/models.md). A model changes appearance only; electrical capacity still needs a separate data/runtime implementation. Make sure any model and textures are your own or properly licensed.
+
+## Save and multiplayer cautions
+
+- Back up saves before testing. ModKit custom buildables are stored in saves; removing the mod can make placed custom buildables (and attached cables) disappear. Keep the same mod installed when loading saves that contain its custom items.
+- Custom buildables require compatible mod files on every machine in a co-op session. Co-op behavior has not been verified for this project.
+- Do not use this scaffold in a valuable save until a tested release is available.
+
+## Source and releases
+
+All implementation source and release assets should be published from this repository. Releases should follow the versioned ZIP style used by [Multi Move](https://github.com/Oxren/DCT-MultiMove/releases): for example, `BetterTransformers-v1.0.0.zip`, containing the installable mod folder. Source remains available in the repository at each release tag; no compiled binary is required for the planned Lua/JSON implementation.
+
+## Development checklist
+
+- [ ] Confirm exact 160 kW transformer buildable ID and its capacity property in a current ModKit dump.
+- [ ] Implement and verify 400 kW and 800 kW values without changing unrelated transformers.
+- [ ] Add a safe U-key targeting/upgrade interaction and prevent repeated or invalid upgrades.
+- [ ] Confirm whether the upgrade is saved correctly and whether a shop-tier alternative is more reliable.
+- [ ] Test single-player, save/reload, key conflicts, and co-op policy.
+- [ ] Package, document, and publish a versioned release ZIP.
+
+## Issues
+
+When reporting a problem, include the game version, ModKit version, what you expected and what happened, plus relevant log lines from the UE4SS log. Remove personal information before sharing logs.
