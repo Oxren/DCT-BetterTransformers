@@ -39,7 +39,7 @@ jobs:
           stage="${RUNNER_TEMP}/BetterTransformers"
           archive="${RUNNER_TEMP}/BetterTransformers-v${version}.zip"
           mkdir -p "$stage/buildables" "$stage/models"
-          cp mod.json main.lua README.md "$stage/"
+          cp mod.json main.lua recorder.lua README.md "$stage/"
           cp buildables/transformers.json "$stage/buildables/"
           cp models/NOX400.obj models/NOX400_SocketMapTest.obj models/NOX400.mtl "$stage/models/"
           cd "$RUNNER_TEMP"
