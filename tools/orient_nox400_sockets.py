@@ -23,6 +23,7 @@ PANEL_Z = (-0.476, 0.476)
 SOCKET_Y = (0.162, 0.308)  # center 0.235, clear opening ~14.6 cm high
 SOCKET_Z = (-0.082, 0.082)  # clear opening ~16.4 cm wide
 SOCKET_BACKER_INSET = 0.010  # back panel sits just inside the tank skin
+SERVICE_SURROUND_SCALE = 1.30  # enlarge the fixed trim around the native moving hatch
 
 
 def rotate_y_plus_90(line: str) -> str:
@@ -39,11 +40,51 @@ def rotate_y_plus_90(line: str) -> str:
     return line
 
 
+def enlarge_service_surround(lines: list[str]) -> list[str]:
+    """Scale only the fixed service-frame mesh around its own center."""
+    frame_vertices: list[int] = []
+    vertices: list[tuple[float, float, float]] = []
+    current_obj: str | None = None
+    for line in lines:
+        parts = line.split()
+        if parts and parts[0] in {"o", "g"}:
+            current_obj = " ".join(parts[1:])
+        elif parts and parts[0] == "v":
+            vertices.append(tuple(map(float, parts[1:4])))
+            if current_obj == "service_frame":
+                frame_vertices.append(len(vertices) - 1)
+    if not frame_vertices:
+        raise ValueError("Could not find service_frame geometry")
+
+    center = tuple(
+        (min(vertices[i][axis] for i in frame_vertices) + max(vertices[i][axis] for i in frame_vertices)) / 2
+        for axis in range(3)
+    )
+    scaled = {
+        i: tuple(center[axis] + (vertices[i][axis] - center[axis]) * SERVICE_SURROUND_SCALE for axis in range(3))
+        for i in frame_vertices
+    }
+    out: list[str] = []
+    vertex_index = 0
+    for line in lines:
+        parts = line.split()
+        if parts and parts[0] == "v":
+            if vertex_index in scaled:
+                coords = scaled[vertex_index]
+                newline = "\n" if line.endswith("\n") else ""
+                line = "v " + " ".join(f"{value:.7f}" for value in coords)
+                if len(parts) > 4:
+                    line += " " + " ".join(parts[4:])
+                line += newline
+            vertex_index += 1
+        out.append(line)
+    return out
+
+
 def remove_replaced_geometry(lines: list[str]) -> list[str]:
     """Remove the static screen and modeled service internals, retaining vertex indices."""
     replaced = {
         "screen",
-        "service_frame",
         "main_breaker",
         "fuse_1",
         "fuse_2",
@@ -175,6 +216,7 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
 
 def orient_obj(source: Path, destination: Path) -> None:
     lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
+    lines = enlarge_service_surround(lines)
     lines = [rotate_y_plus_90(line) for line in lines]
     lines = remove_replaced_geometry(lines)
     lines = add_socket_clearance_windows(lines)
