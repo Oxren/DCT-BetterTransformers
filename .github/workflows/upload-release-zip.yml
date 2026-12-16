@@ -1,10 +1,10 @@
-name: Upload release ZIP
+name: Package Transformers Plus release
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag, for example BetterTransformers-v0.1.0
+        description: Release tag, for example TransformersPlus-v1.0.0
         required: true
         type: string
       title:
@@ -31,19 +31,22 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          if [[ ! "$RELEASE_TAG" =~ ^BetterTransformers-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Invalid BetterTransformers release tag: $RELEASE_TAG" >&2
+          if [[ ! "$RELEASE_TAG" =~ ^TransformersPlus-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid Transformers Plus release tag: $RELEASE_TAG" >&2
             exit 1
           fi
-          version="${RELEASE_TAG#BetterTransformers-v}"
-          stage="${RUNNER_TEMP}/BetterTransformers"
-          archive="${RUNNER_TEMP}/BetterTransformers-v${version}.zip"
-          mkdir -p "$stage/buildables" "$stage/models"
-          cp mod.json main.lua recorder.lua README.md "$stage/"
-          cp buildables/transformers.json "$stage/buildables/"
-          cp models/NOX400.obj models/NOX400_SocketMapTest.obj models/NOX400.mtl "$stage/models/"
-          cd "$RUNNER_TEMP"
-          zip -r -9 "$archive" BetterTransformers
+          version="${RELEASE_TAG#TransformersPlus-v}"
+          package="${RUNNER_TEMP}/package"
+          archive="${RUNNER_TEMP}/TransformersPlus-v${version}.zip"
+          actual_version="$(python -c 'import json; print(json.load(open("TransformersPlus/mod.json"))["version"])')"
+          if [[ "$actual_version" != "$version" ]]; then
+            echo "Tag version $version does not match mod.json version $actual_version" >&2
+            exit 1
+          fi
+          mkdir -p "$package"
+          cp -a TransformersPlus "$package/"
+          cd "$package"
+          zip -r -9 "$archive" TransformersPlus
           unzip -l "$archive"
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
@@ -59,10 +62,10 @@ jobs:
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$ARCHIVE" --clobber
           else
-            title="${RELEASE_TITLE:-Better Transformers v${VERSION}}"
-            notes="${RELEASE_NOTES:-Better Transformers v${VERSION}}"
+            title="${RELEASE_TITLE:-Transformers Plus v${VERSION}}"
+            notes="${RELEASE_NOTES:-Transformers Plus v${VERSION}}"
             gh release create "$RELEASE_TAG" "$ARCHIVE" \
-              --target "$GITHUB_SHA" --title "$title" --notes "$notes"
+              --target "$GITHUB_SHA" --title "$title" --notes "$notes" --latest
           fi
 
       - name: Remove the temporary ZIP
