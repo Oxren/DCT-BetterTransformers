@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The latest visual-test pre-release is `BetterTransformers-v0.1.4`; it is for disposable test saves only and still behaves as the vanilla 160 kW transformer.
+The latest release is a diagnostic visual-test build. It still behaves as the vanilla 160 kW transformer; the recorder does not alter capacity or sell items by itself.
 
 ## Controls (planned)
 
@@ -45,6 +45,7 @@ DCTMods/
 └── BetterTransformers/
     ├── mod.json
     ├── main.lua
+    ├── recorder.lua
     ├── buildables/
     │   └── transformers.json # NOX 400 visual alignment test buildable
     └── models/
@@ -54,6 +55,15 @@ DCTMods/
 ```
 
 During development, copy this repository's mod files into `DCTMods\BetterTransformers\`. Restart the game after changing `mod.json` or `buildables/*.json`; the ModKit creates buildables at game start. Runtime Lua changes may be reloadable with the ModKit's reload command, depending on what is changed.
+
+## Diagnostic recorder
+
+The recorder is for collecting runtime properties and sale/removal calls; it does not modify transformer values and never sells an item by itself. It writes `sell_report.txt` in the BetterTransformers mod folder.
+
+- **Read transformer values:** look at the NOX test transformer and press **Shift+J** to start, then press **Shift+J** again immediately to stop. No sale is needed. Send the `VALUE` lines from `sell_report.txt`.
+- **Trace sale behavior:** look at a cheap, disposable item, press **Shift+J**, sell that item normally, then press **Shift+J** again (or wait 90 seconds). Do not use the transformer for this test; selling it would remove it.
+
+The report is capped at 700 lines and records relevant power/load/capacity/output/usage properties from the aimed actor and its components.
 
 ## Finding the correct transformer data
 
