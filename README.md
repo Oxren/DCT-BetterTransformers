@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The next monitor-status test package is `BetterTransformers-v0.1.9`, with the 400 kW runtime setter, preserved native monitor status elements, and diagnostic recorder. The recorder never sells items by itself.
+The next monitor-status diagnostic package is `BetterTransformers-v0.1.10`, with the 400 kW runtime setter, preserved native monitor status elements, and recorder output for their relative transforms and widget class. The recorder never sells items by itself.
 
 ## Controls (planned)
 
