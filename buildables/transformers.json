@@ -7,7 +7,7 @@
       "description": "Visual model alignment test only. Until the electrical capacity is implemented, this buildable still behaves as the vanilla 160 kW Transformer Large.",
       "category": "Power",
       "model": {
-        "file": "models/NOX400.obj",
+        "file": "models/NOX400_LV-left_MV-right.obj",
         "up": "y",
         "scale": 100
       }
