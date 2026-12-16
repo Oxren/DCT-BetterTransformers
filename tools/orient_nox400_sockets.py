@@ -23,7 +23,7 @@ PANEL_Z = (-0.476, 0.476)
 SOCKET_Y = (0.162, 0.308)  # center 0.235, clear opening ~14.6 cm high
 SOCKET_Z = (-0.082, 0.082)  # clear opening ~16.4 cm wide
 SOCKET_BACKER_INSET = 0.010  # back panel sits just inside the tank skin
-SERVICE_SURROUND_SCALE = 1.30  # enlarge the fixed trim around the native moving hatch
+SERVICE_SURROUND_SCALE = 1.10  # slightly enlarge the fixed trim around the native moving hatch
 
 
 def rotate_y_plus_90(line: str) -> str:

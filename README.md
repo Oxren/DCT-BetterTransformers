@@ -2,7 +2,7 @@
 
 Add a separate **400 kW** transformer to **DataCenter Tycoon**, based on the vanilla 160 kW Transformer Large. The 800 kW tier and **U**-key upgrade path remain future work.
 
-> **Development status: in-game test build.** This version uses ModKit 0.8.2's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout and socket clearance still need verification. This restores the v0.1.16 service visuals and keeps the native `SvcStartButton` shifted 8 cm along negative Y. It adds a 30% enlarged fixed service-frame surround around the native moving hatch, while preserving the hatch, native `ServiceKit`, and repair parts; only the custom `service_door` follows `SvcHatch`. Verify the surround clears the hatch/door throughout its animation and test button clearance and repairs in-game before relying on it. Back up saves and test carefully.
+> **Development status: in-game test build.** This version uses ModKit 0.8.2's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout and socket clearance still need verification. This restores the v0.1.16 service visuals and keeps the native `SvcStartButton` shifted 8 cm along negative Y. It adds a slightly enlarged fixed service-frame surround (10%) around the native moving hatch, while preserving the hatch, native `ServiceKit`, and repair parts; only the custom `service_door` follows `SvcHatch`. Verify the surround clears the hatch/door throughout its animation and test button clearance and repairs in-game before relying on it. Back up saves and test carefully.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The next service-hatch test package is `BetterTransformers-v0.1.21`, restoring v0.1.16's base visuals, shifting the native reset/start button 8 cm away from the door, and adding an enlarged service-frame surround. The recorder never sells items by itself.
+The next service-hatch test package is `BetterTransformers-v0.1.22`, restoring v0.1.16's base visuals, shifting the native reset/start button 8 cm away from the door, and adding a slightly enlarged service-frame surround. The recorder never sells items by itself.
 
 ## Controls (planned)
 
