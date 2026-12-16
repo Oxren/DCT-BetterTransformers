@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-There is no installable release yet. For now, this repository is the source checkout and development scaffold.
+The latest visual-test pre-release is `BetterTransformers-v0.1.4`; it is for disposable test saves only and still behaves as the vanilla 160 kW transformer.
 
 ## Controls (planned)
 
@@ -67,7 +67,7 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 2. Restart the game, then find **NOX 400 kW Transformer (visual test)** in the Power build menu and place it in a disposable test save.
 3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The first test showed the LV and MV labels landing on the opposite game ports. `tools/orient_nox400_sockets.py` rotates the model, then translates only the labeled LV/MV surround and bushing groups to exchange their sides without mirroring face winding. This leaves the cabinet/service-panel orientation unchanged and avoids changing face normals. It preserves all other geometry and groups, all material names, and existing face/index records; only four tank-wall triangles are replaced with border geometry around two small 14.6 × 16.4 cm access openings. The floor-centered origin and source `NOX400.obj` stay unchanged. The buildable uses `models/NOX400_SocketMapTest.obj` at `up: "y"`, `scale: 100`. This is an alignment correction to test—not a verified final size/socket offset. The vanilla footprint, collision, and socket transforms remain unchanged; do not alter the vanilla `TransformerLarge` buildable.
+The latest model turns the information/front panel toward the LV ports and the rear radiator toward the MV ports. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees and opens two 14.6 × 16.4 cm clearance windows through the tank panels at the cable-node centers. The original `NOX400.obj` stays unchanged; other geometry, materials, and face indices are retained apart from the four local tank faces replaced by window borders. The custom static screen mesh is omitted, and `model.keep: ["Screen"]` asks ModKit to preserve the original actor's screen component so its live readout can be tested. The buildable still inherits 160 kW behavior until the real capacity property is identified and changed; the 400 kW value and live usage are not yet verified. The vanilla footprint, collision, sockets, and actor remain unchanged.
 
 ## Custom transformer models
 
