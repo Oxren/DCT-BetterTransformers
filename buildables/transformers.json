@@ -12,7 +12,12 @@
         "up": "y",
         "scale": 100,
         "keep": ["StatusText", "StatusLed"],
-        "move": { "Screen": { "by": [8, 0, 0] } }
+        "move": {
+          "Screen": { "by": [8, 0, 0] },
+          "ServiceKit": { "at": [63, -10.5, 40], "rot": [0, -90, 0] }
+        },
+        "follow": { "service_door": "SvcHatch" },
+        "invisible": ["SvcBay"]
       }
     }
   ]
