@@ -2,7 +2,7 @@
 
 Add a separate **400 kW** transformer to **DataCenter Tycoon**, based on the vanilla 160 kW Transformer Large. The 800 kW tier and **U**-key upgrade path remain future work.
 
-> **Development status: 400 kW in-game test build.** The custom buildable uses the verified `TransformerLarge` base, the aligned NOX model, and a Lua runtime setter that sets `CapacityKW` to `400` only on objects registered as `NOX400_AlignmentTest`. It does not change vanilla transformers. The native `Screen` component is kept for the game readout. Capacity, screen output, save/load, and multiplayer behavior still need in-game verification; back up saves and test carefully.
+> **Development status: 400 kW in-game test build.** The custom buildable uses the verified `TransformerLarge` base, the aligned NOX model, and a Lua runtime setter that sets `CapacityKW` to `400` only on objects registered as `NOX400_AlignmentTest`. It does not change vanilla transformers. The native `Screen`, `StatusText`, and `StatusLed` components are kept so the game's live monitor/status elements remain visible over the replacement model. The runtime dump confirmed `StatusText` is a native TextRenderComponent on the custom actor, but this preservation change still needs in-game verification; back up saves and test carefully.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The next diagnostic test package is `BetterTransformers-v0.1.8`, with the 400 kW runtime setter and diagnostic recorder. The recorder never sells items by itself.
+The next monitor-status test package is `BetterTransformers-v0.1.9`, with the 400 kW runtime setter, preserved native monitor status elements, and diagnostic recorder. The recorder never sells items by itself.
 
 ## Controls (planned)
 
@@ -77,7 +77,7 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 2. Restart the game, then find **NOX 400 kW Transformer** in the Power build menu and place it in a disposable test save.
 3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees and opens two 14.6 × 16.4 cm clearance windows through the tank panels at the cable-node centers. The original `NOX400.obj` stays unchanged; other geometry, materials, and face indices are retained apart from the four local tank faces replaced by window borders. The static model screen is omitted and `model.keep: ["Screen"]` preserves the vanilla actor screen, which should reflect the changed capacity and live load if the game screen reads `CapacityKW`; verify this in-game. The vanilla footprint, collision, sockets, and actor are unchanged.
+The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees and opens two 14.6 × 16.4 cm clearance windows through the tank panels at the cable-node centers. The original `NOX400.obj` stays unchanged; other geometry, materials, and face indices are retained apart from the four local tank faces replaced by window borders. The static model screen is omitted and `model.keep: ["Screen", "StatusText", "StatusLed"]` preserves the vanilla widget plus the actor's live status text and indicator across model replacement. The supplied runtime dump confirmed these named components exist on the custom actor; verify their visible placement and live readout in-game. The vanilla footprint, collision, sockets, and actor are unchanged.
 
 ## Custom transformer models
 
