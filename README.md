@@ -2,7 +2,7 @@
 
 Add a separate **400 kW** transformer to **DataCenter Tycoon**, based on the vanilla 160 kW Transformer Large. The 800 kW tier and **U**-key upgrade path remain future work.
 
-> **Development status: in-game test build.** This version uses ModKit 0.8.2's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout and socket clearance still need verification. This restores the v0.1.16 service visuals and keeps the native `SvcStartButton` shifted 8 cm along negative Y. It adds a slightly enlarged fixed service-frame surround (10%) around the native moving hatch, while preserving the hatch, native `ServiceKit`, and repair parts; only the custom `service_door` follows `SvcHatch`. Verify the surround clears the hatch/door throughout its animation and test button clearance and repairs in-game before relying on it. Back up saves and test carefully.
+> **Development status: in-game test build.** This version uses ModKit 0.8.2's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout and socket clearance still need verification. This restores the v0.1.16 service visuals and keeps the native `SvcStartButton` shifted 4 cm along negative Y to reduce the visible separation from its fixed bezel. It adds a slightly enlarged fixed service-frame surround (10%) around the native moving hatch, while preserving the hatch, native `ServiceKit`, and repair parts; only the custom `service_door` follows `SvcHatch`. Verify the surround clears the hatch/door throughout its animation and test button clearance and repairs in-game before relying on it. Back up saves and test carefully.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The next service-hatch test package is `BetterTransformers-v0.1.22`, restoring v0.1.16's base visuals, shifting the native reset/start button 8 cm away from the door, and adding a slightly enlarged service-frame surround. The recorder never sells items by itself.
+The next service-hatch test package is `BetterTransformers-v0.1.23`, restoring v0.1.16's base visuals, shifting the native reset/start button 4 cm away from the door to reduce its visual offset, and adding a slightly enlarged service-frame surround. The recorder never sells items by itself.
 
 ## Controls (planned)
 
@@ -77,7 +77,7 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 2. Restart the game, then find **NOX 400 kW Transformer** in the Power build menu and place it in a disposable test save.
 3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees, opens two 14.6 × 16.4 cm clearance windows, and adds inset SocketBacking panels at the ports. The original `NOX400.obj` stays unchanged. The static model screen is omitted; `model.move` positions the native monitor, places the native `ServiceKit` at `[10.5, 63, 40]`, and shifts `SvcStartButton` 8 cm along negative Y to clear the door. `model.follow: { "service_door": "SvcHatch" }` makes only the custom door track the game's hatch; custom breaker/fuse/button geometry is removed so the transformer's native service parts remain in use. Verify monitor placement/live readout, hatch animation, repair targeting, and socket clearance in-game. The vanilla actor and footprint remain unchanged.
+The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees, opens two 14.6 × 16.4 cm clearance windows, and adds inset SocketBacking panels at the ports. The original `NOX400.obj` stays unchanged. The static model screen is omitted; `model.move` positions the native monitor, places the native `ServiceKit` at `[10.5, 63, 40]`, and shifts `SvcStartButton` 4 cm along negative Y as a compromise between door clearance and alignment with its fixed bezel. `model.follow: { "service_door": "SvcHatch" }` makes only the custom door track the game's hatch; custom breaker/fuse/button geometry is removed so the transformer's native service parts remain in use. Verify monitor placement/live readout, hatch animation, repair targeting, and socket clearance in-game. The vanilla actor and footprint remain unchanged.
 
 ## Custom transformer models
 
