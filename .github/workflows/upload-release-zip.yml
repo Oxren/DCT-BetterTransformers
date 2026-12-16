@@ -1,10 +1,10 @@
-name: Package Transformers Plus release
+name: Package BetterTransformers release
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag, for example TransformersPlus-v1.0.0
+        description: Release tag, for example BetterTransformers-v1.0.0
         required: true
         type: string
       title:
@@ -31,25 +31,25 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          if [[ ! "$RELEASE_TAG" =~ ^TransformersPlus-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Invalid Transformers Plus release tag: $RELEASE_TAG" >&2
+          if [[ ! "$RELEASE_TAG" =~ ^BetterTransformers-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid BetterTransformers release tag: $RELEASE_TAG" >&2
             exit 1
           fi
-          version="${RELEASE_TAG#TransformersPlus-v}"
+          version="${RELEASE_TAG#BetterTransformers-v}"
           package="${RUNNER_TEMP}/package"
-          archive="${RUNNER_TEMP}/TransformersPlus-v${version}.zip"
-          actual_version="$(python -c 'import json; print(json.load(open("TransformersPlus/mod.json"))["version"])')"
+          archive="${RUNNER_TEMP}/BetterTransformers-v${version}.zip"
+          actual_version="$(python -c 'import json; print(json.load(open("BetterTransformers/mod.json"))["version"])')"
           if [[ "$actual_version" != "$version" ]]; then
             echo "Tag version $version does not match mod.json version $actual_version" >&2
             exit 1
           fi
-          stage="$package/TransformersPlus"
+          stage="$package/BetterTransformers"
           mkdir -p "$stage/buildables" "$stage/models"
-          cp TransformersPlus/README.md TransformersPlus/mod.json TransformersPlus/main.lua TransformersPlus/recorder.lua "$stage/"
-          cp TransformersPlus/buildables/transformers.json "$stage/buildables/"
-          cp TransformersPlus/models/NOX400.mtl TransformersPlus/models/NOX400.obj TransformersPlus/models/NOX400_SocketMapTest.obj "$stage/models/"
+          cp BetterTransformers/README.md BetterTransformers/mod.json BetterTransformers/main.lua "$stage/"
+          cp BetterTransformers/buildables/transformers.json "$stage/buildables/"
+          cp BetterTransformers/models/NOX400.mtl BetterTransformers/models/NOX400.obj "$stage/models/"
           cd "$package"
-          zip -r -9 "$archive" TransformersPlus
+          zip -r -9 "$archive" BetterTransformers
           unzip -l "$archive"
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
@@ -65,8 +65,8 @@ jobs:
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$ARCHIVE" --clobber
           else
-            title="${RELEASE_TITLE:-Transformers Plus v${VERSION}}"
-            notes="${RELEASE_NOTES:-Transformers Plus v${VERSION}}"
+            title="${RELEASE_TITLE:-BetterTransformers v${VERSION}}"
+            notes="${RELEASE_NOTES:-BetterTransformers v${VERSION}}"
             gh release create "$RELEASE_TAG" "$ARCHIVE" \
               --target "$GITHUB_SHA" --title "$title" --notes "$notes" --latest
           fi
