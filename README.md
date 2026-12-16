@@ -1,8 +1,8 @@
 # Better Transformers
 
-Increase the power capacity of transformers in **DataCenter Tycoon**. The planned upgrade path is **160 kW → 400 kW → 800 kW**, using the game's existing transformer as the starting point and the **U** key for upgrading.
+Add a separate **400 kW** transformer to **DataCenter Tycoon**, based on the vanilla 160 kW Transformer Large. The 800 kW tier and **U**-key upgrade path remain future work.
 
-> **Development status: visual alignment test only.** A separate custom buildable now copies the verified `TransformerLarge` buildable and references the screenshot-oriented `models/NOX400_SocketMapTest.obj` model at the ModKit's metre-based scale (`100`). The custom buildable still uses the vanilla 160 kW behavior: the 400 kW capacity and U-key upgrade are not implemented. Do not treat this as a functional 400 kW transformer or use it in important saves.
+> **Development status: 400 kW in-game test build.** The custom buildable uses the verified `TransformerLarge` base, the aligned NOX model, and a Lua runtime setter that sets `CapacityKW` to `400` only on objects registered as `NOX400_AlignmentTest`. It does not change vanilla transformers. The native `Screen` component is kept for the game readout. Capacity, screen output, save/load, and multiplayer behavior still need in-game verification; back up saves and test carefully.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -26,13 +26,13 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The latest release is a diagnostic visual-test build. It still behaves as the vanilla 160 kW transformer; the recorder does not alter capacity or sell items by itself.
+The next diagnostic test package is `BetterTransformers-v0.1.8`, with the 400 kW runtime setter and diagnostic recorder. The recorder never sells items by itself.
 
 ## Controls (planned)
 
 | Key | Action |
 | --- | --- |
-| **U** | Upgrade a targeted 160 kW transformer to 400 kW, or a 400 kW transformer to 800 kW |
+| **U** | Not implemented yet; the 400 kW transformer is a separate shop item for now |
 
 The exact interaction (whether U acts on a looked-at transformer, opens a confirmation, or is configurable) will be finalized after in-game testing. Key conflicts with the base game and other mods must be checked before release.
 
@@ -67,17 +67,17 @@ The report is capped at 700 lines and records relevant power/load/capacity/outpu
 
 ## Finding the correct transformer data
 
-Do not guess the buildable ID or power-property name. With ModKit installed, use **Ctrl+F8** in-game to write the data dump under `DCTMods\_dump\`, then inspect `assets.json` and the settings dump for the existing 160 kW transformer. **Ctrl+F6** can search tweakable values. Record the exact buildable base and the relevant capacity/throughput property before implementing the tiers.
+The diagnostic recorder identified the runtime property `CapacityKW` on the `TransformerLarge` actor (160.0 on vanilla). `main.lua` applies 400.0 only to objects returned by `DCT.placed("NOX400_AlignmentTest")`. This avoids modifying vanilla transformers. The setter and in-game power calculation still need player testing.
 
-ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. This repository now defines `NOX400_AlignmentTest`, based on the verified `TransformerLarge` ID. It is deliberately labeled as a visual test: a copied buildable places the same underlying 160 kW object, so this entry does **not** increase transformer capacity. The capacity property or runtime upgrade mechanism must still be implemented and tested.
+ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. This repository defines `NOX400_AlignmentTest` based on `TransformerLarge`. Because a copy normally has the same 160 kW actor, `main.lua` applies the confirmed `CapacityKW` field to 400 only for this custom ID.
 
 ### Try the visual alignment test
 
 1. Install the versioned ZIP into `DataCenter Tycoon\DCTMods\` (or copy this repository's mod files into `DCTMods\BetterTransformers\`).
-2. Restart the game, then find **NOX 400 kW Transformer (visual test)** in the Power build menu and place it in a disposable test save.
+2. Restart the game, then find **NOX 400 kW Transformer** in the Power build menu and place it in a disposable test save.
 3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The latest model turns the information/front panel toward the LV ports and the rear radiator toward the MV ports. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees and opens two 14.6 × 16.4 cm clearance windows through the tank panels at the cable-node centers. The original `NOX400.obj` stays unchanged; other geometry, materials, and face indices are retained apart from the four local tank faces replaced by window borders. The custom static screen mesh is omitted, and `model.keep: ["Screen"]` asks ModKit to preserve the original actor's screen component so its live readout can be tested. The buildable still inherits 160 kW behavior until the real capacity property is identified and changed; the 400 kW value and live usage are not yet verified. The vanilla footprint, collision, sockets, and actor remain unchanged.
+The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees and opens two 14.6 × 16.4 cm clearance windows through the tank panels at the cable-node centers. The original `NOX400.obj` stays unchanged; other geometry, materials, and face indices are retained apart from the four local tank faces replaced by window borders. The static model screen is omitted and `model.keep: ["Screen"]` preserves the vanilla actor screen, which should reflect the changed capacity and live load if the game screen reads `CapacityKW`; verify this in-game. The vanilla footprint, collision, sockets, and actor are unchanged.
 
 ## Custom transformer models
 
@@ -95,8 +95,9 @@ All implementation source and release assets should be published from this repos
 
 ## Development checklist
 
-- [ ] Confirm exact 160 kW transformer buildable ID and its capacity property in a current ModKit dump.
-- [ ] Implement and verify 400 kW and 800 kW values without changing unrelated transformers.
+- [ ] Verify the custom transformer reaches 400 kW in-game and the native screen shows capacity and current load.
+- [ ] Verify vanilla 50/160 kW transformers remain unchanged.
+- [ ] Implement the 800 kW tier and U-key upgrades later.
 - [ ] Add a safe U-key targeting/upgrade interaction and prevent repeated or invalid upgrades.
 - [ ] Confirm whether the upgrade is saved correctly and whether a shop-tier alternative is more reliable.
 - [ ] Test single-player, save/reload, key conflicts, and co-op policy.

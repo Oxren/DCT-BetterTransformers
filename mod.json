@@ -1,9 +1,9 @@
 {
   "id": "BetterTransformers",
   "name": "Better Transformers",
-  "version": "0.1.6",
+  "version": "0.1.8",
   "author": "Oxren",
-  "description": "NOX transformer visual test and optional Shift+J diagnostics; capacity upgrades are not yet implemented.",
+  "description": "Separate 400 kW transformer test buildable with native screen and optional Shift+J diagnostics.",
   "min_modkit": "0.6.0",
   "multiplayer": "host_only"
 }
