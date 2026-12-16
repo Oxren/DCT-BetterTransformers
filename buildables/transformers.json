@@ -12,7 +12,7 @@
         "up": "y",
         "scale": 100,
         "keep": ["StatusText", "StatusLed"],
-        "move": { "Screen": { "by": [18, 0, 0] } }
+        "move": { "Screen": { "by": [8, 0, 0] } }
       }
     }
   ]
