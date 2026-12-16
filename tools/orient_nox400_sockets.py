@@ -39,17 +39,27 @@ def rotate_y_plus_90(line: str) -> str:
     return line
 
 
-def remove_static_screen(lines: list[str]) -> list[str]:
-    """Drop the custom screen mesh but retain its v records to keep indices stable."""
+def remove_replaced_geometry(lines: list[str]) -> list[str]:
+    """Remove the static screen and modeled service internals, retaining vertex indices."""
+    replaced = {
+        "screen",
+        "service_frame",
+        "main_breaker",
+        "fuse_1",
+        "fuse_2",
+        "fuse_3",
+        "service_buttons",
+        "service_placard",
+    }
     out: list[str] = []
     current_obj: str | None = None
     for line in lines:
         parts = line.split()
         if parts and parts[0] in {"o", "g"}:
             current_obj = " ".join(parts[1:])
-            if current_obj == "screen":
+            if current_obj in replaced:
                 continue
-        if current_obj == "screen":
+        if current_obj in replaced:
             if parts and parts[0] == "v":
                 out.append(line)
             continue
@@ -166,7 +176,7 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
 def orient_obj(source: Path, destination: Path) -> None:
     lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
     lines = [rotate_y_plus_90(line) for line in lines]
-    lines = remove_static_screen(lines)
+    lines = remove_replaced_geometry(lines)
     lines = add_socket_clearance_windows(lines)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("".join(lines), encoding="utf-8", newline="")
