@@ -1,0 +1,16 @@
+{
+  "buildables": [
+    {
+      "id": "NOX400_AlignmentTest",
+      "base": "TransformerLarge",
+      "name": "NOX 400 kW Transformer (visual test)",
+      "description": "Visual model alignment test only. Until the electrical capacity is implemented, this buildable still behaves as the vanilla 160 kW Transformer Large.",
+      "category": "Power",
+      "model": {
+        "file": "models/NOX400.obj",
+        "up": "y",
+        "scale": 100
+      }
+    }
+  ]
+}
