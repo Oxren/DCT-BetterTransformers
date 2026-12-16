@@ -17,7 +17,7 @@
           "ServiceKit": { "at": [10.5, 63, 40] }
         },
         "follow": { "service_door": "SvcHatch" },
-        "invisible": ["SvcBay"]
+        "invisible": ["SvcBay", "SvcStartButton"]
       }
     }
   ]
