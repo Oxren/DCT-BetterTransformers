@@ -22,6 +22,7 @@ PANEL_Y = (0.071, 1.881)
 PANEL_Z = (-0.476, 0.476)
 SOCKET_Y = (0.162, 0.308)  # center 0.235, clear opening ~14.6 cm high
 SOCKET_Z = (-0.082, 0.082)  # clear opening ~16.4 cm wide
+SOCKET_BACKER_X = 0.300  # set back from the tank skin to block the through-view behind the port
 
 
 def rotate_y_plus_90(line: str) -> str:
@@ -101,6 +102,19 @@ def _window_faces(x: float, vertex_start: int) -> tuple[list[str], list[str]]:
     return vertices, faces
 
 
+def _socket_backer(x: float, vertex_start: int) -> tuple[list[str], list[str]]:
+    y0, y1 = SOCKET_Y
+    z0, z1 = SOCKET_Z
+    points = ((y0, z0), (y1, z0), (y1, z1), (y0, z1))
+    vertices = [f"v {x:.7f} {y:.7f} {z:.7f}\n" for y, z in points]
+    a, b, c, d = range(vertex_start, vertex_start + 4)
+    if x > 0:
+        faces = [f"f {a} {b} {c}\n", f"f {a} {c} {d}\n"]
+    else:
+        faces = [f"f {a} {c} {b}\n", f"f {a} {d} {c}\n"]
+    return vertices, faces
+
+
 def add_socket_clearance_windows(lines: list[str]) -> list[str]:
     vertices: list[tuple[float, float, float]] = []
     out: list[str] = []
@@ -134,6 +148,17 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
         patches.extend(patch_vertices)
     for _, patch_faces in pending:
         patches.extend(patch_faces)
+
+    # Close the sightline through each port window with a recessed shell-colored
+    # backer. It sits inside the tank so the external cable-port hardware remains
+    # visible in front of it.
+    for side in TANK_X:
+        backer_x = (1 if side > 0 else -1) * SOCKET_BACKER_X
+        backer_vertices, backer_faces = _socket_backer(backer_x, next_index)
+        patches.extend(backer_vertices)
+        patches.extend(backer_faces)
+        next_index += len(backer_vertices)
+
     out.extend(patches)
     return out
 
