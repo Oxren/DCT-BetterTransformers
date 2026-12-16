@@ -15,7 +15,7 @@
         "move": {
           "Screen": { "by": [8, 0, 0] },
           "ServiceKit": { "at": [10.5, 63, 40] },
-          "SvcStartButton": { "by": [0, -4, 0] }
+          "SvcStartButton": { "by": [0, -8, 0] }
         },
         "follow": { "service_door": "SvcHatch" }
       }

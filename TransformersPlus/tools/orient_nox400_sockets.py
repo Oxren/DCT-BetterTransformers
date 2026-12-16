@@ -226,12 +226,13 @@ def orient_obj(source: Path, destination: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", nargs="?", type=Path, default=Path("models/NOX400.obj"))
+    project_root = Path(__file__).resolve().parents[1]
+    parser.add_argument("source", nargs="?", type=Path, default=project_root / "models/NOX400.obj")
     parser.add_argument(
         "destination",
         nargs="?",
         type=Path,
-        default=Path("models/NOX400_SocketMapTest.obj"),
+        default=project_root / "models/NOX400_SocketMapTest.obj",
     )
     args = parser.parse_args()
     orient_obj(args.source, args.destination)
