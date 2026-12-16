@@ -226,7 +226,7 @@ def orient_obj(source: Path, destination: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    project_root = Path(__file__).resolve().parents[1]
+    project_root = Path(__file__).resolve().parents[1] / "TransformersPlus"
     parser.add_argument("source", nargs="?", type=Path, default=project_root / "models/NOX400.obj")
     parser.add_argument(
         "destination",

@@ -15,13 +15,6 @@ Adds a custom 400 kW transformer with correctly oriented MV/LV cable ports and n
 
 The buildable is listed as **NOX 400 kW Transformer** in the Power category. It provides 400 kW capacity and 2% loss.
 
-## Project files
-
-- `mod.json`, `main.lua`, and `recorder.lua` — mod metadata and Lua code.
-- `buildables/transformers.json` — buildable definition and model/component placement.
-- `models/` — transformer OBJ and material files.
-- `tools/orient_nox400_sockets.py` — source-model orientation and socket-window generator.
-
 ## New releases
 
 Each release keeps this description and install guide stable. Only the version in the `New in ...` heading and its release-specific bullet list should change.
