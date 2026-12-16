@@ -2,7 +2,7 @@
 
 Add a separate **400 kW** transformer to **DataCenter Tycoon**, based on the vanilla 160 kW Transformer Large. The 800 kW tier and **U**-key upgrade path remain future work.
 
-> **Development status: in-game test build.** This version uses ModKit 0.8.1's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout and socket clearance still need verification. The model keeps the transformer's native `ServiceKit` and repair parts, removes duplicate modeled internals, adds transformer-blue surrounds around the hatch and start button, and has only its custom `service_door` follow the native `SvcHatch`. ModKit hides overlapping `SvcBay` and `SvcStartButton` rendering while retaining their interaction behavior; the model supplies the button appearance. Verify cover fit, clipping, animation, and repairs in-game before relying on it. Back up saves and test carefully.
+> **Development status: in-game test build.** This version uses ModKit 0.8.2's buildable `set` to assign `CapacityKW: 400` only to `NOX400_AlignmentTest` and `model.move` to put the native monitor on the model's front panel. It does not change vanilla transformers. The socket windows have inset dark-grey backing panels intended to block the through-view while leaving the ports exposed. Monitor placement/readout and socket clearance still need verification. This returns to the v0.1.16 service visuals and changes only the native `SvcStartButton` position by 8 cm to clear the moving door. The model keeps the transformer's native `ServiceKit` and repair parts, removes duplicate modeled internals, and has only its custom `service_door` follow the native `SvcHatch`. Verify button clearance and repairs in-game before relying on it. Back up saves and test carefully.
 
 Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
@@ -16,7 +16,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 ## Requirements
 
 - DataCenter Tycoon.
-- [DCT ModKit](https://github.com/ModworksDCT/DCTModKit) **0.8.2 or newer** (required for buildable `set`, model `move`, and current socket placement support).
+- [DCT ModKit](https://github.com/ModworksDCT/DCTModKit) **0.8.2 or newer** (required for buildable `set` and component movement).
 - UE4SS **4.0.0 or newer**, installed as required by the ModKit.
 
 ## Install (when a release is available)
@@ -26,7 +26,7 @@ Unofficial community project. Not affiliated with or endorsed by the developer o
 3. Extract it into `DataCenter Tycoon\DCTMods\` so the folder contains `DCTMods\BetterTransformers\mod.json`.
 4. Start the game and check the UE4SS/ModKit log for the mod status.
 
-The next ModKit 0.8.2 service-hatch test package is `BetterTransformers-v0.1.19`, with transformer-blue surrounds and a model-mounted button visual; native button interaction remains enabled. The recorder never sells items by itself.
+The next service-hatch test package is `BetterTransformers-v0.1.20`, restoring v0.1.16's visuals and shifting only the native reset/start button 8 cm away from the door. The recorder never sells items by itself.
 
 ## Controls (planned)
 
@@ -67,7 +67,7 @@ The report is capped at 700 lines and records relevant power/load/capacity/outpu
 
 ## Finding the correct transformer data
 
-The diagnostic recorder identified `CapacityKW` on the `TransformerLarge` actor (160.0 on vanilla). The custom buildable now uses ModKit 0.8.1's `set: { "CapacityKW": 400 }`, limited to `NOX400_AlignmentTest`, so vanilla transformers remain unchanged. Verify saved values and power calculation in-game.
+The diagnostic recorder identified `CapacityKW` on the `TransformerLarge` actor (160.0 on vanilla). The custom buildable now uses ModKit 0.8.2's `set: { "CapacityKW": 400 }`, limited to `NOX400_AlignmentTest`, so vanilla transformers remain unchanged. Verify saved values and power calculation in-game.
 
 ModKit custom buildables can copy an existing buildable and appear beside it in the shop, with their own name, price, description, icon, and optionally an OBJ model. This repository defines `NOX400_AlignmentTest` based on `TransformerLarge`; the buildable's ModKit `set` field applies 400 kW only to this custom ID.
 
@@ -77,7 +77,7 @@ ModKit custom buildables can copy an existing buildable and appear beside it in 
 2. Restart the game, then find **NOX 400 kW Transformer** in the Power build menu and place it in a disposable test save.
 3. Plug each cable type into the matching labeled surround (MV into MV, LV into LV); send front/rear screenshots if either surround is still offset or the cable prompts disagree.
 
-The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees, opens two 14.6 × 16.4 cm clearance windows, and adds inset SocketBacking panels at the ports. The original `NOX400.obj` stays unchanged. The static model screen is omitted; `model.move` positions the native monitor and places the native `ServiceKit` at `[10.5, 63, 40]`, matching the ModKit 0.8.1 NOX hinge example. `model.follow: { "service_door": "SvcHatch" }` makes only the custom door track the game's hatch; custom breaker/fuse/button geometry is removed so the transformer's native service parts remain in use. The fixed `service_frame` and button panel use the transformer Shell color; `SvcBay` and native `SvcStartButton` visuals are hidden to avoid white/overlapping parts, while ModKit keeps their interactions active. The custom button meshes are visual substitutes only. Verify cover fit, button targeting, monitor placement/live readout, hatch animation, repair targeting, and socket clearance in-game. The vanilla actor and footprint remain unchanged.
+The model turns the information/front panel toward the LV ports and the radiator toward the MV side. `tools/orient_nox400_sockets.py` rotates the Y-up model +90 degrees, opens two 14.6 × 16.4 cm clearance windows, and adds inset SocketBacking panels at the ports. The original `NOX400.obj` stays unchanged. The static model screen is omitted; `model.move` positions the native monitor, places the native `ServiceKit` at `[10.5, 63, 40]`, and shifts `SvcStartButton` 8 cm along negative Y to clear the door. `model.follow: { "service_door": "SvcHatch" }` makes only the custom door track the game's hatch; custom breaker/fuse/button geometry is removed so the transformer's native service parts remain in use. Verify monitor placement/live readout, hatch animation, repair targeting, and socket clearance in-game. The vanilla actor and footprint remain unchanged.
 
 ## Custom transformer models
 
