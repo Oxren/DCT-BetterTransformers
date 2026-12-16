@@ -59,13 +59,15 @@ def remove_replaced_geometry(lines: list[str]) -> list[str]:
 
         if parts and parts[0] == "usemtl":
             current_material = parts[1] if len(parts) > 1 else None
-            if current_obj == "service_buttons" and current_material != "Edge":
+            if current_obj == "service_buttons" and current_material not in {"Edge", "Ivory"}:
                 continue
+            if current_obj == "service_buttons" and current_material == "Ivory":
+                line = "usemtl Shell\n"
             if current_obj == "service_frame" and current_material in {"Gold", "Red"}:
                 continue
             if current_obj == "service_frame" and current_material == "Black":
                 line = "usemtl SocketBacking\n"
-        if current_obj == "service_buttons" and current_material != "Edge" and parts and parts[0] not in {"o", "g"}:
+        if current_obj == "service_buttons" and current_material not in {"Edge", "Ivory"} and parts and parts[0] not in {"o", "g"}:
             if parts[0] == "v":
                 out.append(line)
             continue

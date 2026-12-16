@@ -1,7 +1,7 @@
 {
   "id": "BetterTransformers",
   "name": "Better Transformers",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "author": "Oxren",
   "description": "Separate 400 kW transformer test buildable with native screen and optional Shift+J diagnostics.",
   "min_modkit": "0.8.1",
