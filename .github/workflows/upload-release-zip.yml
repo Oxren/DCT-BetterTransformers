@@ -66,7 +66,8 @@ jobs:
             gh release upload "$RELEASE_TAG" "$ARCHIVE" --clobber
           else
             title="${RELEASE_TITLE:-BetterTransformers v${VERSION}}"
-            notes="${RELEASE_NOTES:-BetterTransformers v${VERSION}}"
+            release_notes="${RELEASE_NOTES:-- BetterTransformers v${VERSION}}"
+            notes="$(printf 'Adds a separate 400 kW transformer buildable with correctly oriented MV/LV cable ports and native service controls.\n\n## New in %s\n\n%s' "$VERSION" "$release_notes")"
             gh release create "$RELEASE_TAG" "$ARCHIVE" \
               --target "$GITHUB_SHA" --title "$title" --notes "$notes" --latest
           fi
