@@ -1,6 +1,6 @@
 Adds a separate 400 kW transformer buildable with correctly oriented MV/LV cable ports and native service controls.
 
-## New in 1.0.0
+## New in 1.0.1
 
 - Requires DCT [ModKit 0.8.2](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.2) or newer.
 - Adds the NOX 400 kW transformer as a separate buildable; vanilla transformers are unchanged.
@@ -10,7 +10,7 @@ Adds a separate 400 kW transformer buildable with correctly oriented MV/LV cable
 
 ## Install
 
-1. [Download BetterTransformers v1.0.0](https://github.com/Oxren/DCT-BetterTransformers/releases/download/BetterTransformers-v1.0.0/BetterTransformers-v1.0.0.zip).
+1. [Download BetterTransformers v1.0.0](https://github.com/Oxren/DCT-BetterTransformers/releases/download/BetterTransformers-v1.0.0/BetterTransformers-v1.0.1.zip).
 2. Extract the `BetterTransformers` folder into the game's `DCTMods` directory.
 3. Start the game with DCT ModKit 0.8.2 or newer enabled.
 
