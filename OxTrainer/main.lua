@@ -12,13 +12,18 @@ local function current_money()
 end
 
 local function add_money(sign)
-  local amount = math.max(1, math.floor(tonumber(cfg.money_step) or 100000)) * sign
-  local ok, result = pcall(DCT.add_money, amount, "other")
-  if ok and result ~= false then
-    DCT.toast((amount > 0 and "+" or "") .. tostring(amount) .. " money", "success")
+  local amount = math.max(1, math.floor(tonumber(cfg.money_step) or 100000))
+  local ok, result
+  if sign > 0 then
+    ok, result = pcall(DCT.add_money, amount, "other")
   else
-    DCT.toast("Money change failed (host/save required)", "warning")
-    DCT.warn("add_money failed: %s", tostring(result))
+    ok, result = pcall(DCT.spend_money, amount, "other")
+  end
+  if ok and result == true then
+    DCT.toast((sign > 0 and "+" or "-") .. tostring(amount) .. " money", "success")
+  else
+    DCT.toast("Money change failed (insufficient funds or host/save required)", "warning")
+    DCT.warn("money action failed: %s", tostring(result))
   end
   if menu then menu:refresh() end
 end
