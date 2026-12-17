@@ -6,7 +6,7 @@ Adds a separate 400 kW transformer buildable with correctly oriented MV/LV cable
 - Adds the NOX 400 kW transformer as a separate buildable; vanilla transformers are unchanged.
 - Sets its build price to 128,000.
 - Uses the transformer's native screen, service hatch, repair parts, and reset control.
-- Includes the custom model and aligned MV/LV cable ports.
+- Includes the custom model, a rendered build-menu preview marked 400 kW, and aligned MV/LV cable ports.
 
 ## Install
 

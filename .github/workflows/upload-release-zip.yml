@@ -45,7 +45,7 @@ jobs:
           fi
           stage="$package/BetterTransformers"
           mkdir -p "$stage/buildables" "$stage/models"
-          cp BetterTransformers/mod.json BetterTransformers/main.lua "$stage/"
+          cp BetterTransformers/mod.json BetterTransformers/main.lua BetterTransformers/picture.png "$stage/"
           cp BetterTransformers/buildables/transformers.json "$stage/buildables/"
           cp BetterTransformers/models/NOX400.mtl BetterTransformers/models/NOX400.obj "$stage/models/"
           cd "$package"
