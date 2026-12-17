@@ -7,6 +7,7 @@
       "description": "Medium voltage in, 400 V out for racks. Up to 400 kW, 2% loss. Overload trips it.",
       "category": "Power",
       "price": 128000,
+      "picture": "picture.png",
       "set": { "CapacityKW": 400 },
       "model": {
         "file": "models/NOX400.obj",
