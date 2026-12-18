@@ -218,7 +218,7 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
     return out
 
 
-FAN_FRAMES = 12
+FAN_FRAMES = 16
 FAN_GROUPS = ("fan_lower", "fan_upper")
 
 
@@ -287,6 +287,59 @@ def add_fan_spin_frames(lines: list[str], frames: int = FAN_FRAMES) -> list[str]
     return output + append
 
 
+def move_group_to_end(lines: list[str], target: str) -> list[str]:
+    """Place a followed group last so ModKit's section-visibility indices stay aligned."""
+    vertices: dict[int, str] = {}
+    starts: list[tuple[int, str]] = []
+    vertex_count = 0
+    for index, line in enumerate(lines):
+        parts = line.split()
+        if parts and parts[0] == "v":
+            vertex_count += 1
+            vertices[vertex_count] = line
+        elif parts and parts[0] in {"o", "g"}:
+            starts.append((index, " ".join(parts[1:]) or "default"))
+    for i, (start, name) in enumerate(starts):
+        if name != target:
+            continue
+        end = starts[i + 1][0] if i + 1 < len(starts) else len(lines)
+        chunk = lines[start:end]
+        used: set[int] = set()
+        for line in chunk:
+            parts = line.split()
+            if parts and parts[0] == "f":
+                used.update(int(corner.split("/")[0]) for corner in parts[1:])
+        if not used:
+            return lines
+
+        # Leave the original vertex records in place so earlier OBJ face indices remain valid,
+        # but relocate the actual group's geometry with fresh, remapped vertices at the end.
+        output = lines[:start]
+        output.extend(line for line in chunk if line.split() and line.split()[0] == "v")
+        output.extend(lines[end:])
+        relocated = [f"o {target}\n"]
+        mapping: dict[int, int] = {}
+        for old in sorted(used):
+            relocated.append(vertices[old])
+            vertex_count += 1
+            mapping[old] = vertex_count
+        for line in chunk[1:]:
+            parts = line.split()
+            if not parts:
+                continue
+            if parts[0] == "usemtl":
+                relocated.append(line)
+            elif parts[0] == "f":
+                corners = []
+                for corner in parts[1:]:
+                    fields = corner.split("/")
+                    fields[0] = str(mapping[int(fields[0])])
+                    corners.append("/".join(fields))
+                relocated.append("f " + " ".join(corners) + "\n")
+        return output + relocated
+    return lines
+
+
 def orient_obj(source: Path, destination: Path) -> None:
     lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
     lines = enlarge_service_surround(lines)
@@ -294,6 +347,8 @@ def orient_obj(source: Path, destination: Path) -> None:
     lines = remove_replaced_geometry(lines)
     lines = add_socket_clearance_windows(lines)
     lines = add_fan_spin_frames(lines)
+    if any(line.strip() == "o fan_lower_frame_0" for line in lines):
+        lines = move_group_to_end(lines, "service_door")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("".join(lines), encoding="utf-8", newline="")
 

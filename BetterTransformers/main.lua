@@ -3,7 +3,7 @@
 
 local BUILDABLE_ID = "NOX400_Transformer"
 local NOX800_ID = "NOX800_Transformer"
-local FAN_FRAMES = 12
+local FAN_FRAMES = 16
 local FAN_GROUPS = { "fan_lower", "fan_upper" }
 
 local function object_key(actor)
@@ -97,7 +97,7 @@ local function animate_fans()
   end
 end
 
-DCT.every(100, animate_fans)
+DCT.every(50, animate_fans)
 
 DCT.on("mods_loaded", function()
   DCT.log("loaded custom buildables %s (400 kW) and %s (800 kW)", BUILDABLE_ID, NOX800_ID)
