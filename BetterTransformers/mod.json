@@ -1,9 +1,9 @@
 {
   "id": "BetterTransformers",
   "name": "Better Transformers",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "author": "Oxren",
-  "description": "Adds a separate 400 kW transformer buildable with correctly oriented MV/LV cable ports and native service controls.",
+  "description": "Adds separate 400 kW and 800 kW transformer buildables with native service controls.",
   "min_modkit": "0.8.4",
   "multiplayer": "host_only"
 }
