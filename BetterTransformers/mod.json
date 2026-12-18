@@ -1,9 +1,9 @@
 {
   "id": "BetterTransformers",
   "name": "Better Transformers",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "author": "Oxren",
-  "description": "Adds separate 400 kW and 500 kW transformer buildables with native service controls.",
+  "description": "Adds 400 kW and 800 kW transformer buildables with native service controls.",
   "min_modkit": "0.8.4",
   "multiplayer": "host_only"
 }
