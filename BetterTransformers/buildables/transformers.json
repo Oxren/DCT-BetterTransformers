@@ -9,12 +9,14 @@
       "price": 128000,
       "picture": "picture.png",
       "outside": true,
+      "footprint": "model",
       "set": { "CapacityKW": 400 },
       "model": {
         "file": "models/NOX400.obj",
         "up": "y",
         "scale": 100,
         "keep": ["StatusText", "StatusLed"],
+        "invisible": ["SvcBay"],
         "move": {
           "Screen": { "by": [8, 0, 0] },
           "ServiceKit": { "at": [10.5, 63, 40] },
