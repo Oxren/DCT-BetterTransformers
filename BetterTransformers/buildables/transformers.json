@@ -23,6 +23,30 @@
         },
         "follow": { "service_door": "SvcHatch" }
       }
+    },
+    {
+      "id": "NOX800_Transformer",
+      "base": "TransformerLarge",
+      "name": "NOX Transformer 800 kW",
+      "description": "Medium voltage in, 400 V out for racks. Up to 800 kW, 2% loss. Overload trips it.",
+      "category": "Power",
+      "price": 128000,
+      "picture": "picture.png",
+      "outside": true,
+      "footprint": "model",
+      "set": { "CapacityKW": 800 },
+      "model": {
+        "file": "models/NOX800.obj",
+        "up": "y",
+        "scale": 100,
+        "keep": ["StatusText", "StatusLed"],
+        "move": {
+          "Screen": { "by": [8, 0, 0] },
+          "ServiceKit": { "at": [10.5, 63, 40] },
+          "SvcStartButton": { "by": [0, -8, 0] }
+        },
+        "follow": { "service_door": "SvcHatch" }
+      }
     }
   ]
 }
