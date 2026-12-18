@@ -8,6 +8,7 @@
       "category": "Power",
       "price": 128000,
       "picture": "picture.png",
+      "outside": true,
       "set": { "CapacityKW": 400 },
       "model": {
         "file": "models/NOX400.obj",
