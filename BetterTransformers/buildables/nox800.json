@@ -1,16 +1,16 @@
 {
   "buildables": [
     {
-      "id": "NOX500_Transformer",
+      "id": "NOX800_Transformer",
       "base": "TransformerLarge",
-      "name": "NOX Transformer 500 kW",
-      "description": "Medium voltage in, 400 V out for racks. Up to 500 kW, 2% loss. Overload trips it.",
+      "name": "NOX Transformer 800 kW",
+      "description": "Medium voltage in, 400 V out for racks. Up to 800 kW, 2% loss. Overload trips it.",
       "category": "Power",
-      "price": 128000,
-      "picture": "picture500.png",
+      "price": 500000,
+      "picture": "picture800.png",
       "outside": true,
       "footprint": "model",
-      "set": { "CapacityKW": 500 },
+      "set": { "CapacityKW": 800 },
       "model": {
         "file": "models/NOX800.obj",
         "up": "y",
