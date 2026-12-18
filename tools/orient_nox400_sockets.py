@@ -17,6 +17,7 @@ retained. This transform is used for both NOX400 and NOX800.
 from __future__ import annotations
 
 import argparse
+from math import cos, sin
 from pathlib import Path
 
 TANK_X = (-0.476, 0.476)
@@ -217,12 +218,82 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
     return out
 
 
+FAN_FRAMES = 12
+FAN_GROUPS = ("fan_lower", "fan_upper")
+
+
+def add_fan_spin_frames(lines: list[str], frames: int = FAN_FRAMES) -> list[str]:
+    """Expand the two NOX800 fan meshes into discrete, pivot-correct animation frames."""
+    positions: list[tuple[float, float, float]] = []
+    vertex_lines: dict[int, list[str]] = {}
+    group_ranges: dict[str, tuple[int, int]] = {}
+    starts: list[tuple[int, str]] = []
+    for index, line in enumerate(lines):
+        parts = line.split()
+        if parts and parts[0] == "v":
+            positions.append(tuple(map(float, parts[1:4])))
+            vertex_lines[len(positions)] = parts[1:]
+        elif parts and parts[0] in {"o", "g"}:
+            starts.append((index, " ".join(parts[1:]) or "default"))
+    for i, (start, name) in enumerate(starts):
+        end = starts[i + 1][0] if i + 1 < len(starts) else len(lines)
+        group_ranges[name] = (start, end)
+
+    append: list[str] = []
+    next_vertex = len(positions)
+    output = list(lines)
+    for name in FAN_GROUPS:
+        if name not in group_ranges:
+            continue
+        start, end = group_ranges[name]
+        chunk = lines[start:end]
+        used: set[int] = set()
+        for line in chunk:
+            parts = line.split()
+            if parts and parts[0] == "f":
+                used.update(int(corner.split("/")[0]) for corner in parts[1:])
+        if not used:
+            continue
+        # These fans spin around their local Z axes, through the center of each fan.
+        cx = (min(positions[i - 1][0] for i in used) + max(positions[i - 1][0] for i in used)) / 2
+        cy = (min(positions[i - 1][1] for i in used) + max(positions[i - 1][1] for i in used)) / 2
+        output[start] = f"o {name}_frame_0\n"
+        for frame in range(1, frames):
+            angle = 2 * 3.141592653589793 * frame / frames
+            c, s = cos(angle), sin(angle)
+            mapping: dict[int, int] = {}
+            append.append(f"o {name}_frame_{frame}\n")
+            for old in sorted(used):
+                source = vertex_lines[old]
+                x, y, z = map(float, source[:3])
+                dx, dy = x - cx, y - cy
+                rotated = [cx + dx * c - dy * s, cy + dx * s + dy * c, z]
+                append.append("v " + " ".join(f"{v:.7f}" for v in rotated + [*map(float, source[3:])]) + "\n")
+                next_vertex += 1
+                mapping[old] = next_vertex
+            for line in chunk[1:]:
+                parts = line.split()
+                if not parts:
+                    continue
+                if parts[0] == "usemtl":
+                    append.append(line)
+                elif parts[0] == "f":
+                    corners = []
+                    for corner in parts[1:]:
+                        fields = corner.split("/")
+                        fields[0] = str(mapping[int(fields[0])])
+                        corners.append("/".join(fields))
+                    append.append("f " + " ".join(corners) + "\n")
+    return output + append
+
+
 def orient_obj(source: Path, destination: Path) -> None:
     lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
     lines = enlarge_service_surround(lines)
     lines = [rotate_y_plus_90(line) for line in lines]
     lines = remove_replaced_geometry(lines)
     lines = add_socket_clearance_windows(lines)
+    lines = add_fan_spin_frames(lines)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("".join(lines), encoding="utf-8", newline="")
 
