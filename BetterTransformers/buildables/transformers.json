@@ -3,12 +3,11 @@
     {
       "id": "NOX400_Transformer",
       "base": "TransformerLarge",
-      "name": "NOX 400 kW Transformer",
+      "name": "NOX Transformer 400 kW",
       "description": "Medium voltage in, 400 V out for racks. Up to 400 kW, 2% loss. Overload trips it.",
       "category": "Power",
       "price": 128000,
       "picture": "picture.png",
-      "badge": "400 kW",
       "set": { "CapacityKW": 400 },
       "model": {
         "file": "models/NOX400.obj",
