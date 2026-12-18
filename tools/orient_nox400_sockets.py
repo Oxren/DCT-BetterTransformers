@@ -218,8 +218,25 @@ def add_socket_clearance_windows(lines: list[str]) -> list[str]:
     return out
 
 
-FAN_FRAMES = 16
+FAN_FRAMES = 32
 FAN_GROUPS = ("fan_lower", "fan_upper")
+FAN_STANDOFF_M = 0.010  # move the rotor 1 cm out from the cooling housing
+
+
+def offset_fan_blades(lines: list[str]) -> list[str]:
+    """Set the rotors slightly forward of the housing so they clear the shroud."""
+    out: list[str] = []
+    group = ""
+    for line in lines:
+        parts = line.split()
+        if parts and parts[0] in {"o", "g"}:
+            group = " ".join(parts[1:])
+        if parts and parts[0] == "v" and group in FAN_GROUPS:
+            x, y, z = map(float, parts[1:4])
+            parts[3] = f"{z - FAN_STANDOFF_M:.7f}"
+            line = " ".join(parts) + ("\n" if line.endswith("\n") else "")
+        out.append(line)
+    return out
 
 
 def add_fan_spin_frames(lines: list[str], frames: int = FAN_FRAMES) -> list[str]:
@@ -346,6 +363,7 @@ def orient_obj(source: Path, destination: Path) -> None:
     lines = [rotate_y_plus_90(line) for line in lines]
     lines = remove_replaced_geometry(lines)
     lines = add_socket_clearance_windows(lines)
+    lines = offset_fan_blades(lines)
     lines = add_fan_spin_frames(lines)
     if any(line.strip() == "o fan_lower_frame_0" for line in lines):
         lines = move_group_to_end(lines, "service_door")

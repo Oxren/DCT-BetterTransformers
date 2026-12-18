@@ -3,7 +3,7 @@
 
 local BUILDABLE_ID = "NOX400_Transformer"
 local NOX800_ID = "NOX800_Transformer"
-local FAN_FRAMES = 16
+local FAN_FRAMES = 32
 local FAN_GROUPS = { "fan_lower", "fan_upper" }
 
 local function object_key(actor)
