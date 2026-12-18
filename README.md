@@ -1,24 +1,24 @@
 Adds 400 kW and 800 kW transformer buildables with native service controls.
 
-## New in 1.0.11
+## New in 1.0.12
 
-- Corrects the NOX800 model orientation so its LV/MV bushings align with the game's cable sockets, like the 400 kW model.
-- Aligns the 800 kW service-door frame and hatch with the existing service controls; static screen and service-part meshes are removed so the native interactive parts remain visible.
-- Keeps the 800 kW capacity and 500,000 purchase price, plus the original icon.
+- Removes the NOX800 model's horizontal display-light strip that intersected the live monitor.
+- Keeps the corrected cable-socket orientation and service-hatch alignment from 1.0.11.
+- Retains 800 kW capacity, 500,000 purchase price, and the original icon.
 - Requires DCT [ModKit 0.8.4](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.4) or newer.
 - Restart the game after updating; ModKit reads buildable definitions at game startup.
 
 ## Install
 
 1. Install DCT [ModKit 0.8.4](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.4) or newer.
-2. [Download BetterTransformers v1.0.11](https://github.com/Oxren/DCT-BetterTransformers/releases/download/BetterTransformers-v1.0.11/BetterTransformers-v1.0.11.zip) and extract `BetterTransformers` into the game's `DCTMods` directory.
+2. [Download BetterTransformers v1.0.12](https://github.com/Oxren/DCT-BetterTransformers/releases/download/BetterTransformers-v1.0.12/BetterTransformers-v1.0.12.zip) and extract `BetterTransformers` into the game's `DCTMods` directory.
 3. Start the game.
 
 The buildables appear as **NOX Transformer 400 kW** and **NOX Transformer 800 kW** in the Power category. The 800 kW unit costs 500,000; both use the same 2% loss setting.
 
 ## Model notes
 
-I reviewed the model approaches in the linked mods and the ModKit model guide. OfficeCat generates a custom triangle mesh procedurally; Area Extension builds scenery from blocks and basic shapes; PosterMod and the shelf mods mainly reuse game models. BetterTransformers uses custom Wavefront OBJ/MTL models, the ModKit path for fully custom buildables. NOX400 has 16,551 triangles across 17 named groups; NOX800 has 31,813 triangles across 43 named groups. Both use flat MTL material colours and no texture maps. The shared `service_door` group follows the base hatch; both models use the same service-kit positioning and keep the base `SvcBay` visible. Both reserve placement using their model bounds.
+I reviewed the model approaches in the linked mods and the ModKit model guide. OfficeCat generates a custom triangle mesh procedurally; Area Extension builds scenery from blocks and basic shapes; PosterMod and the shelf mods mainly reuse game models. BetterTransformers uses custom Wavefront OBJ/MTL models, the ModKit path for fully custom buildables. The NOX400 production OBJ has 16,551 triangles across 17 named groups. NOX800's supplied source has 31,813 triangles across 43 groups; the in-game version has 28,677 triangles across 36 groups after replacing native screen and service details and removing its monitor-crossing light strip. Both use flat MTL material colours and no texture maps. The shared `service_door` group follows the base hatch; both models use the same service-kit positioning and keep the base `SvcBay` visible. Both reserve placement using their model bounds.
 
 The model's appearance does not replace the base object's collision or cable socket positions; those remain properties of `TransformerLarge`. In-game visual, footprint, repair, and cable-alignment checks are still needed after the metadata changes.
 

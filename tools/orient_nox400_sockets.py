@@ -6,9 +6,10 @@ maps LV to the game's +X side and MV to -X. The front panel and screen therefore
 face the LV port, while the rear radiator faces the MV port. The source OBJ is
 never overwritten; pass a separate source and destination path.
 
-The static custom screen and service-part meshes are omitted from the generated
-OBJ so the buildable can use the base actor's live Screen, breaker, fuse and
-button components. Socket clearance windows are cut through the tank panels.
+The static custom screen, its crossing LED strip, and service-part meshes are
+omitted from the generated OBJ so the buildable can use the base actor's live
+Screen, breaker, fuse and button components. Socket clearance windows are cut
+through the tank panels.
 Other source geometry, material names, normals, comments, and face indices are
 retained. This transform is used for both NOX400 and NOX800.
 """
@@ -92,6 +93,7 @@ def remove_replaced_geometry(lines: list[str]) -> list[str]:
         "fuse_3",
         "service_buttons",
         "service_placard",
+        "lights_display",
     }
     out: list[str] = []
     current_obj: str | None = None
