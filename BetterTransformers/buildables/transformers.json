@@ -16,7 +16,6 @@
         "up": "y",
         "scale": 100,
         "keep": ["StatusText", "StatusLed"],
-        "invisible": ["SvcBay"],
         "move": {
           "Screen": { "by": [8, 0, 0] },
           "ServiceKit": { "at": [10.5, 63, 40] },
