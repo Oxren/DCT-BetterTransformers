@@ -1,19 +1,19 @@
-Adds separate 400 kW and 800 kW transformer buildables with native service controls.
+Adds separate 400 kW and 500 kW transformer buildables with native service controls.
 
-## New in 1.0.8
+## New in 1.0.9
 
-- Adds an 800 kW NOX transformer using the uploaded `NOX800.obj`/`NOX800.mtl` model and `CapacityKW: 800`.
-- The 800 kW buildable keeps the 400 kW unit's price, outside placement, model footprint, working service controls, and service-hatch setup.
-- Keeps the original 400 kW buildable unchanged.
+- Adds a NOX Transformer 500 kW buildable with `CapacityKW: 500` and the provided 500 kW item icon.
+- Keeps the 400 kW buildable unchanged. The new buildable uses the same price, outside placement, model footprint, service controls, and service-hatch positioning, with the supplied NOX800 model.
 - Requires DCT [ModKit 0.8.4](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.4) or newer.
+- Restart the game after updating; ModKit reads buildable definitions at game startup.
 
 ## Install
 
 1. Install DCT [ModKit 0.8.4](https://github.com/ModworksDCT/DCTModKit/releases/tag/v0.8.4) or newer.
-2. [Download BetterTransformers v1.0.8](https://github.com/Oxren/DCT-BetterTransformers/releases/download/BetterTransformers-v1.0.8/BetterTransformers-v1.0.8.zip) and extract `BetterTransformers` into the game's `DCTMods` directory.
+2. [Download BetterTransformers v1.0.9](https://github.com/Oxren/DCT-BetterTransformers/releases/download/BetterTransformers-v1.0.9/BetterTransformers-v1.0.9.zip) and extract `BetterTransformers` into the game's `DCTMods` directory.
 3. Start the game.
 
-The buildables appear as **NOX Transformer 400 kW** and **NOX Transformer 800 kW** in the Power category. They provide their named capacities and use the same 2% loss setting.
+The buildables appear as **NOX Transformer 400 kW** and **NOX Transformer 500 kW** in the Power category. They provide their named capacities and use the same 2% loss setting.
 
 ## Model notes
 
