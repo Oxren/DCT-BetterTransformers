@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Orient NOX400 with its information face toward LV and cooling toward MV.
+"""Orient NOX transformer OBJs to match the game's sockets and live service parts.
 
 The source OBJ is Y-up, LV at +Z, and MV at -Z. Rotating +90 degrees about Y
 maps LV to the game's +X side and MV to -X. The front panel and screen therefore
-face the LV port, while the rear radiator faces the MV port. The original OBJ
-is never overwritten.
+face the LV port, while the rear radiator faces the MV port. The source OBJ is
+never overwritten; pass a separate source and destination path.
 
-The static custom screen mesh is omitted from the generated OBJ so the
-buildable can keep the base actor's live Screen component. Small access windows
-are cut through the tank panels at the two cable-node centers. Other source
-geometry, material names, normals, comments, and face indices are retained.
+The static custom screen and service-part meshes are omitted from the generated
+OBJ so the buildable can use the base actor's live Screen, breaker, fuse and
+button components. Socket clearance windows are cut through the tank panels.
+Other source geometry, material names, normals, comments, and face indices are
+retained. This transform is used for both NOX400 and NOX800.
 """
 
 from __future__ import annotations
